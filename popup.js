@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 
 function showExample() {
   $('example').textContent = 'Ví dụ: ' +
-    targetPath('bg_replace_1080x1920_1234567890123456789_1_jpg_ab12.png', $('folder').value);
+    targetPath(`bg_replace_1080x1920_ao_so_mi_1_jpg_ab12.${$('jpg').checked ? 'jpg' : 'png'}`, $('folder').value, 'mau moi');
 }
 function showLog(log = []) {
   $('count').textContent = log.length ? `Đã xếp gần đây (${log.length})` : 'Chưa tải ảnh nào';
@@ -17,19 +17,23 @@ function showLog(log = []) {
 chrome.storage.local.get({ ...DEFAULTS, log: [] }).then((s) => {
   $('enabled').checked = s.enabled;
   $('overwrite').checked = s.overwrite;
+  $('jpg').checked = s.jpg;
   $('folder').value = s.folder;
   showExample();
   showLog(s.log);
 });
-for (const key of ['enabled', 'overwrite']) {
+for (const key of ['enabled', 'overwrite', 'jpg']) {
   $(key).addEventListener('change', (e) => chrome.storage.local.set({ [key]: e.target.checked }));
 }
+$('jpg').addEventListener('change', showExample);
 $('folder').addEventListener('input', () => {
   showExample();
   chrome.storage.local.set({ folder: cleanFolder($('folder').value) });
 });
 $('clear').addEventListener('click', () => chrome.storage.local.set({ log: [] }));
 chrome.storage.onChanged.addListener((c) => { if (c.log) showLog(c.log.newValue); });
+
+chrome.extension.isAllowedFileSchemeAccess().then((ok) => { $('access').hidden = ok; });
 
 function showUpdate(latest) {
   $('update').hidden = !latest;

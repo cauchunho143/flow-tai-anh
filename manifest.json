@@ -1,9 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Flow - Tải ảnh đúng tên gốc",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "Ảnh tải từ công cụ Thay back only trên Google Flow được lưu đúng tên và thư mục của ảnh gốc.",
   "permissions": ["downloads", "storage", "alarms"],
+  "host_permissions": ["file:///*"],
+  "content_scripts": [{
+    "matches": ["https://flow.google.com/*"],
+    "js": ["naming.js", "jpg.js"],
+    "run_at": "document_start"
+  }],
   "background": { "service_worker": "background.js" },
   "action": { "default_popup": "popup.html", "default_title": "Flow - Tải ảnh đúng tên gốc" }
 }

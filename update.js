@@ -97,7 +97,7 @@ $('go').addEventListener('click', async () => {
 });
 
 if (location.search === '?done') {
-  status(`Đã cập nhật xong lên bản ${current}. Bạn có thể đóng trang này.`);
+  status(`Đã cập nhật xong lên bản ${current}. Hãy tải lại (F5) các trang Flow đang mở, rồi đóng trang này.`);
 } else {
   checkForUpdate().then((latest) => {
     status(latest ? `Có bản mới ${latest}. Bạn đang dùng bản ${current}.` : `Bạn đang dùng bản mới nhất (${current}).`);

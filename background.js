@@ -1,4 +1,4 @@
-importScripts('naming.js', 'release.js');
+importScripts('naming.js', 'locate.js', 'release.js');
 
 const quietCheck = () => checkForUpdate().catch((e) => console.warn('Không kiểm tra được bản mới:', e));
 chrome.alarms.get('update').then((a) => {
@@ -22,14 +22,29 @@ function addLog(path) {
   }).catch(console.error);
 }
 
+// Tải xong thì biết chắc thư mục Download nằm ở đâu, nhớ lại để dò ảnh gốc.
+const saved = new Map();
+chrome.downloads.onChanged.addListener(async ({ id, state }) => {
+  if (!saved.has(id) || !state || state.current === 'in_progress') return;
+  const suffix = '/' + saved.get(id).split('/').slice(0, -1).join('/');
+  saved.delete(id);
+  const [item] = await chrome.downloads.search({ id });
+  const dir = (item?.filename || '').replace(/[\\/][^\\/]*$/, '');
+  if (state.current === 'complete' && dir.replace(/\\/g, '/').normalize('NFC').endsWith(suffix)) {
+    await chrome.storage.local.set({ root: dir.normalize('NFC').slice(0, -suffix.length) });
+  }
+});
+
 chrome.downloads.onDeterminingFilename.addListener((item, suggest) => {
   // Không phải ảnh của công cụ: để trình duyệt tải bình thường.
   if (!targetPath(item.filename, DEFAULTS.folder)) return false;
-  chrome.storage.local.get(DEFAULTS).then((s) => {
+  chrome.storage.local.get(DEFAULTS).then(async (s) => {
     if (!s.enabled) return suggest();
-    const filename = targetPath(item.filename, s.folder);
-    // Tên như 03.jpg có thể trùng giữa nhiều sản phẩm, nên không bao giờ ghi đè nhóm này.
-    const canOverwrite = s.overwrite && !filename.includes(`/${UNKNOWN_FOLDER}/`);
+    const source = await findSourceFolder(sourceName(item.filename), cleanFolder(s.folder));
+    const filename = targetPath(item.filename, s.folder, source?.name);
+    saved.set(item.id, filename);
+    // Không ghi đè khi hai ảnh gốc khác nhau có thể ra cùng một tên.
+    const canOverwrite = s.overwrite && !source?.twin && !filename.includes(`/${UNKNOWN_FOLDER}/`);
     suggest({ filename, conflictAction: canOverwrite ? 'overwrite' : 'uniquify' });
     addLog(filename);
   }).catch((e) => { console.error(e); suggest(); });
