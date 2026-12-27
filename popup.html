@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><style>
+body{width:340px;margin:0;padding:14px;font:13px/1.45 system-ui,sans-serif;color:#1f2328;background:#fff}
+h1{font-size:15px;margin:0 0 10px}
+label{display:flex;gap:8px;align-items:center;margin:8px 0}
+.field{display:block;font-weight:600}
+input[type=text]{box-sizing:border-box;width:100%;margin-top:4px;padding:7px 8px;font:inherit;border:1px solid #8c959f;border-radius:6px}
+.hint{color:#59636e;font-size:12px;margin:4px 0 10px;overflow-wrap:anywhere}
+h2{font-size:13px;margin:14px 0 4px;display:flex;justify-content:space-between}
+button{font:inherit;font-size:12px;border:0;background:none;color:#0969da;cursor:pointer;padding:0}
+ul{list-style:none;margin:0;padding:0;max-height:180px;overflow:auto}
+li{padding:4px 0;border-top:1px solid #d1d9e0;font-size:12px;overflow-wrap:anywhere}
+#update{display:block;box-sizing:border-box;width:100%;padding:9px;margin:0 0 10px;border-radius:6px;background:#1a7f37;color:#fff;font-weight:600;font-size:13px}
+#update[hidden]{display:none}
+footer{display:flex;justify-content:space-between;margin-top:12px;color:#59636e;font-size:12px}
+</style></head><body>
+<h1>Tải ảnh Flow đúng tên gốc</h1>
+<button id="update" hidden></button>
+<label><input type="checkbox" id="enabled"> Bật đổi tên tự động</label>
+<label class="field">Thư mục lưu (trong Download)<input type="text" id="folder"></label>
+<div class="hint" id="example"></div>
+<label><input type="checkbox" id="overwrite"> Tải lại thì ghi đè ảnh đã chỉnh sửa cũ</label>
+<h2><span id="count"></span><button id="clear">Xóa danh sách</button></h2>
+<ul id="log"></ul>
+<footer><span id="version"></span><button id="check">Kiểm tra bản mới</button></footer>
+<script src="naming.js"></script><script src="release.js"></script><script src="popup.js"></script>
+</body></html>
