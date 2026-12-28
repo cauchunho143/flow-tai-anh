@@ -11,7 +11,7 @@ Thư mục mới có tên của thư mục chứa ảnh gốc, thêm `_edited`. 
 
 Để biết thư mục đó, extension đọc danh sách tên file trong thư mục Download (tối đa 4 cấp thư mục con) ngay trên máy, không gửi đi đâu. Ảnh gốc cần nằm trong một thư mục con của Download và không đổi tên sau khi đưa vào Flow. Nếu không tìm thấy, hoặc nhiều thư mục có ảnh cùng tên, extension dùng mã sản phẩm trong tên ảnh (dạng `<mã từ 10 chữ số>_<số thứ tự>`); không có mã thì lưu vào `_chua ro thu muc`.
 
-Ảnh PNG của công cụ được chuyển sang JPG (chất lượng 95%) ngay khi tải. Muốn giữ PNG, bấm biểu tượng extension và bỏ chọn **Chuyển ảnh sang JPG**.
+Mọi ảnh tải từ trang Flow được chuyển sang JPG (chất lượng 95%), kể cả ảnh trong file ZIP của nút tải hàng loạt. Ảnh không phải của công cụ Thay back only giữ nguyên tên và nơi lưu. Muốn giữ PNG, bấm biểu tượng extension và bỏ chọn **Chuyển mọi ảnh tải từ Flow sang JPG**.
 
 ## Cài đặt
 
@@ -25,7 +25,7 @@ Nếu bấm biểu tượng extension thấy báo chưa dò được thư mục,
 
 ## Cập nhật
 
-Khi có bản mới, biểu tượng extension hiện chữ **MỚI**. Bấm vào biểu tượng, bấm nút cập nhật màu xanh rồi bấm **Cập nhật ngay**. Lần đầu bạn cần chọn thư mục đã cài extension và cho phép chỉnh sửa. Cài đặt của bạn được giữ nguyên. Sau khi cập nhật, tải lại (F5) các trang Flow đang mở.
+Khi có bản mới, biểu tượng extension hiện chữ **MỚI**. Bấm vào biểu tượng, bấm nút cập nhật màu xanh rồi bấm **Cập nhật ngay**. Lần đầu bạn cần chọn thư mục đã cài extension và cho phép chỉnh sửa. Cài đặt của bạn được giữ nguyên.
 
 ## Phát hành bản mới (dành cho chủ kho)
 

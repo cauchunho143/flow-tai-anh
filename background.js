@@ -6,8 +6,20 @@ chrome.alarms.get('update').then((a) => {
 });
 chrome.alarms.onAlarm.addListener(quietCheck);
 chrome.runtime.onStartup.addListener(quietCheck);
+// Trang Flow đang mở vẫn chạy bản cũ sau khi cài hay cập nhật: đưa bản mới vào để khỏi phải F5.
+async function refreshOpenTabs() {
+  for (const { matches, js, world } of chrome.runtime.getManifest().content_scripts) {
+    for (const tab of await chrome.tabs.query({ url: matches })) {
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id }, files: js, world: world || 'ISOLATED', injectImmediately: true,
+      }).catch((e) => console.warn('Không đưa được bản mới vào trang đang mở:', e));
+    }
+  }
+}
+
 chrome.runtime.onInstalled.addListener(async () => {
   quietCheck();
+  refreshOpenTabs();
   const { updating } = await chrome.storage.local.get('updating');
   if (!updating) return;
   await chrome.storage.local.remove('updating');
