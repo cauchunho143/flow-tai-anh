@@ -1,6 +1,6 @@
 // Tên file do công cụ "Thay back only" đặt:
 //   bg_replace_<rộng>x<cao>_<tên gốc, ký tự lạ thành _>_<đuôi gốc>_<4 ký tự id>.png
-const DEFAULTS = { enabled: true, folder: 'anh da chinh sua', overwrite: true, jpg: true };
+const DEFAULTS = { enabled: true, folder: 'anh da chinh sua', overwrite: true, jpg: true, logoDown: true, logoUp: true };
 const SUFFIX = '_edited';
 const UNKNOWN_FOLDER = '_chua ro thu muc';
 const TOOL_FILE = /^bg_replace_\d+x\d+_(.+)_[0-9a-f]{4}(?: ?\(\d+\))?\.(png|jpe?g|webp)$/i;

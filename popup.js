@@ -18,11 +18,13 @@ chrome.storage.local.get({ ...DEFAULTS, log: [] }).then((s) => {
   $('enabled').checked = s.enabled;
   $('overwrite').checked = s.overwrite;
   $('jpg').checked = s.jpg;
+  $('logoDown').checked = s.logoDown;
+  $('logoUp').checked = s.logoUp;
   $('folder').value = s.folder;
   showExample();
   showLog(s.log);
 });
-for (const key of ['enabled', 'overwrite', 'jpg']) {
+for (const key of ['enabled', 'overwrite', 'jpg', 'logoDown', 'logoUp']) {
   $(key).addEventListener('change', (e) => chrome.storage.local.set({ [key]: e.target.checked }));
 }
 $('jpg').addEventListener('change', showExample);

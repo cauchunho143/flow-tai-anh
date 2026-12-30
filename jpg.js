@@ -29,6 +29,24 @@ function saveBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
+// Nhờ phần nền của extension này tải hộ: TobyFlow bỏ qua file do extension khác tải, nên không tranh đặt tên.
+async function saveImage(blob, name) {
+  try {
+    if (blob.size > 40e6) throw new Error('ảnh quá lớn để chuyển cho phần nền');
+    const url = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+    const r = await chrome.runtime.sendMessage({ saveImage: url, name });
+    if (!r?.ok) throw new Error(r?.error || 'phần nền không trả lời');
+  } catch (e) {
+    console.warn('Tải theo cách thường:', e);
+    saveBlob(blob, name);
+  }
+}
+
 async function toJpg(blob) {
   const head = new Uint8Array(await blob.slice(0, 3).arrayBuffer());
   if (head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return blob; // đã là JPG, chỉ sai đuôi
@@ -47,7 +65,7 @@ async function toJpg(blob) {
 }
 
 async function zipToJpg(blob) {
-  const files = await readZip(blob);
+  const files = await XlgZip.read(blob);
   const names = new Set(files.map((f) => f.name));
   let changed = 0;
   for (const file of files) {
@@ -65,19 +83,20 @@ async function zipToJpg(blob) {
       console.warn('Giữ nguyên ảnh trong ZIP:', file.name, e);
     }
   }
-  return changed ? writeZip(files) : blob;
+  return changed ? XlgZip.write(files) : blob;
 }
 
 // Nghe ở bước cuối để extension khác xử lý trước; họ chặn lại thì ở đây sẽ nghe lần tải của họ.
 window.addEventListener('click', (event) => {
   // Bản cũ còn sót lại trong trang sau khi cập nhật: để bản mới làm.
   if (!chrome.runtime?.id) return;
-  if (event.defaultPrevented || !settings.jpg) return;
+  if (event.defaultPrevented) return;
   const link = event.composedPath().find((el) => el instanceof HTMLAnchorElement && el.download);
   if (!link || ownLinks.has(link)) return;
   const { href, download: name } = link;
   const isZip = /\.zip$/i.test(name);
-  if (!/^(blob|data):/.test(href) || !(isZip || CONVERTIBLE.test(name))) return;
+  const isImage = CONVERTIBLE.test(name) || /\.jpe?g$/i.test(name);
+  if (!/^(blob|data):/.test(href) || !(isImage || (isZip && settings.jpg))) return;
   event.preventDefault();
   // Phải đọc ngay: trang thu hồi địa chỉ blob liền sau khi bấm.
   const reading = fetch(href).then((r) => r.blob());
@@ -86,7 +105,8 @@ window.addEventListener('click', (event) => {
     try {
       blob = await reading;
       if (isZip) saveBlob(await zipToJpg(blob), name);
-      else saveBlob(await toJpg(blob), name.replace(CONVERTIBLE, '.jpg'));
+      else if (settings.jpg) await saveImage(await toJpg(blob), name.replace(CONVERTIBLE, '.jpg'));
+      else await saveImage(blob, name);
     } catch (e) {
       console.warn('Không chuyển được sang JPG, tải file gốc:', e);
       if (blob) saveBlob(blob, name); else save(href, name);

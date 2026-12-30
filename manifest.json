@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Flow - Tải ảnh đúng tên gốc",
-  "version": "1.5.1",
-  "description": "Ảnh tải từ Google Flow được lưu dạng JPG. Ảnh của công cụ Thay back only được lưu đúng tên và thư mục của ảnh gốc.",
+  "version": "1.6.0",
+  "description": "Ảnh tải từ Flow được xóa logo Gemini và lưu dạng JPG. Ảnh của công cụ Thay back only được lưu đúng tên và thư mục của ảnh gốc.",
+  "minimum_chrome_version": "111",
   "permissions": ["downloads", "storage", "alarms", "scripting"],
-  "host_permissions": ["file:///*", "https://flow.google.com/*"],
+  "host_permissions": ["file:///*", "https://flow.google.com/*", "https://gemini.google.com/*", "https://*.googleusercontent.com/*", "https://flow-content.google/*"],
   "content_scripts": [{
     "matches": ["https://flow.google.com/*"],
     "js": ["naming.js", "zip.js", "jpg.js"],
@@ -14,6 +15,19 @@
     "js": ["attach.js"],
     "run_at": "document_start",
     "world": "MAIN"
+  }, {
+    "matches": ["https://flow.google.com/*", "https://gemini.google.com/*"],
+    "js": ["logo-bridge.js"],
+    "run_at": "document_start",
+    "all_frames": true,
+    "match_origin_as_fallback": true
+  }, {
+    "matches": ["https://flow.google.com/*", "https://gemini.google.com/*"],
+    "js": ["logo-core.js", "zip.js", "logo-page.js"],
+    "run_at": "document_start",
+    "world": "MAIN",
+    "all_frames": true,
+    "match_origin_as_fallback": true
   }],
   "background": { "service_worker": "background.js" },
   "action": { "default_popup": "popup.html", "default_title": "Flow - Tải ảnh đúng tên gốc" }

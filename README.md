@@ -13,6 +13,17 @@ Thư mục mới có tên của thư mục chứa ảnh gốc, thêm `_edited`. 
 
 Mọi ảnh tải từ trang Flow được chuyển sang JPG (chất lượng 95%), kể cả ảnh trong file ZIP của nút tải hàng loạt. Ảnh không phải của công cụ Thay back only giữ nguyên tên và nơi lưu. Muốn giữ PNG, bấm biểu tượng extension và bỏ chọn **Chuyển mọi ảnh tải từ Flow sang JPG**.
 
+## Xóa logo Gemini và nhãn AI
+
+Logo ngôi sao Gemini và nhãn "AI" ở góc dưới phải ảnh được tự xóa, trên Flow và gemini.google.com:
+
+- **Tải xuống**: ảnh lưu về máy không còn logo, kể cả ảnh trong file ZIP.
+- **Tải lên**: chọn file, kéo thả hoặc dán ảnh có logo thì logo được xóa trước rồi mới tải lên.
+
+Ảnh được xử lý ngay trên máy, không gửi đi đâu. Ảnh không có logo không bị thay đổi ở bước này. Bật hoặc tắt từng phần khi bấm biểu tượng extension. Phần này không xóa SynthID (dấu ẩn của Google), không xử lý video, HEIC và GIF, và không xử lý khi kéo thả cả thư mục.
+
+Nếu đang dùng extension riêng **Xóa logo Gemini - Flow & Gemini**, hãy tắt nó đi.
+
 ## Cài đặt
 
 1. Bấm **Code → Download ZIP** ở trang này rồi giải nén vào một chỗ cố định, ví dụ `D:\flow-tai-anh`.
