@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Flow - Tải ảnh đúng tên gốc",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Ảnh tải từ Flow được xóa logo Gemini và lưu dạng JPG. Ảnh của công cụ Thay back only được lưu đúng tên và thư mục của ảnh gốc.",
   "minimum_chrome_version": "111",
   "permissions": ["downloads", "storage", "alarms", "scripting"],

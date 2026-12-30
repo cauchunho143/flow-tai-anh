@@ -36,12 +36,14 @@ Nếu bấm biểu tượng extension thấy báo chưa dò được thư mục,
 
 ## Cập nhật
 
-Khi có bản mới, biểu tượng extension hiện chữ **MỚI**. Bấm vào biểu tượng, bấm nút cập nhật màu xanh rồi bấm **Cập nhật ngay**. Lần đầu bạn cần chọn thư mục đã cài extension và cho phép chỉnh sửa. Cài đặt của bạn được giữ nguyên.
+Khi có bản mới, biểu tượng extension hiện chữ **MỚI**. Bấm vào biểu tượng, bấm nút cập nhật màu xanh rồi làm theo trang hiện ra: tải file ZIP, giải nén, chép đè lên thư mục đã cài extension, rồi bấm **Đã chép xong, tải lại extension**. Cài đặt của bạn được giữ nguyên.
+
+Từ bản 1.6.1, extension không còn tự ghi đè file của mình, vì Windows Defender báo nhầm phần đó là virus.
 
 ## Phát hành bản mới (dành cho chủ kho)
 
 1. Sửa code và tăng `version` trong `manifest.json`.
-2. Nếu thêm file mới, ghi tên file vào `files.json`. Các file đều nằm ở thư mục gốc của kho.
+2. Nếu thêm file mới, ghi tên file vào `files.json` (các bản từ 1.6.0 trở về trước dùng danh sách này để cập nhật). Các file đều nằm ở thư mục gốc của kho.
 3. Đưa tất cả file đã sửa lên nhánh `main` trong **cùng một commit**.
 
 Các máy khác tự kiểm tra bản mới mỗi 6 giờ và mỗi khi mở trình duyệt.
