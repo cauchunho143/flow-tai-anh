@@ -1,6 +1,6 @@
 # Flow - Tải ảnh đúng tên gốc
 
-Extension cho Cốc Cốc và Chrome. Ảnh tải từ công cụ **Thay back only** trên Google Flow được tự đổi tên và xếp thư mục theo ảnh gốc:
+Extension cho Cốc Cốc và Chrome. Ảnh tải từ các công cụ **Thay back only**, **Chỉ thay mỗi Background** và **Thay back + thay bàn tay** trên Google Flow được tự đổi tên và xếp thư mục theo ảnh gốc:
 
 | | Đường dẫn |
 |---|---|
@@ -11,7 +11,9 @@ Thư mục mới có tên của thư mục chứa ảnh gốc, thêm `_edited`. 
 
 Để biết thư mục đó, extension đọc danh sách tên file trong thư mục Download (tối đa 4 cấp thư mục con) ngay trên máy, không gửi đi đâu. Ảnh gốc cần nằm trong một thư mục con của Download và không đổi tên sau khi đưa vào Flow. Nếu không tìm thấy, hoặc nhiều thư mục có ảnh cùng tên, extension dùng mã sản phẩm trong tên ảnh (dạng `<mã từ 10 chữ số>_<số thứ tự>`); không có mã thì lưu vào `_chua ro thu muc`.
 
-Mọi ảnh tải từ trang Flow được chuyển sang JPG (chất lượng 95%), kể cả ảnh trong file ZIP của nút tải hàng loạt. Ảnh không phải của công cụ Thay back only giữ nguyên tên và nơi lưu. Muốn giữ PNG, bấm biểu tượng extension và bỏ chọn **Chuyển mọi ảnh tải từ Flow sang JPG**.
+Mọi ảnh tải từ trang Flow được chuyển sang JPG (chất lượng 95%), kể cả ảnh trong file ZIP của nút tải hàng loạt. Ảnh không phải của ba công cụ trên giữ nguyên tên và nơi lưu. Muốn giữ PNG, bấm biểu tượng extension và bỏ chọn **Chuyển mọi ảnh tải từ Flow sang JPG**.
+
+Nếu extension khác (như TobyFlow) làm ảnh bị lưu thành `tải xuống.jpeg`, từ bản 1.6.2 extension tự nhận ra, khởi động lại chính nó và lưu lại ảnh đúng tên. Lần đó ảnh về chậm hơn vài giây.
 
 ## Xóa logo Gemini và nhãn AI
 

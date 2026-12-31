@@ -64,10 +64,35 @@ function remember(id, filename) {
   addLog(filename);
 }
 
+// Khi nhiều extension cùng nghe việc đặt tên, trình duyệt chỉ theo extension cài hoặc cập nhật sau cùng,
+// kể cả khi extension đó không đặt tên gì (ví dụ TobyFlow): ảnh thành "tải xuống.jpeg".
+const letters = (path) => path.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+async function lostName(id, wanted) {
+  for (let i = 0; i < 50; i++) {
+    const [item] = await chrome.downloads.search({ id });
+    if (!item || item.state === 'interrupted') return false;
+    if (item.state === 'complete') return !letters(item.filename).includes(letters(wanted.replace(/\.[^.]*$/, '')));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  return false;
+}
+
+// Tự tải lại để thành extension cập nhật sau cùng. Không làm liên tục nếu cách này không có tác dụng.
+const RECLAIM_MS = 60000;
+let reloading = false;
+async function reclaimNaming() {
+  const { reclaimed = 0 } = await chrome.storage.local.get('reclaimed');
+  if (Date.now() - reclaimed < RECLAIM_MS) return;
+  reloading = true;
+  await chrome.storage.local.set({ reclaimed: Date.now() });
+  setTimeout(() => chrome.runtime.reload(), 200); // chờ gửi xong câu trả lời cho trang
+}
+
 // Ảnh do chính extension này tải (jpg.js gửi sang). Làm lần lượt để biết chắc tên nào của file nào.
 let current = null;
 let saveQueue = Promise.resolve();
 async function saveImage(url, name) {
+  if (reloading) throw new Error('extension đang tự tải lại');
   const tool = await decideName(name);
   const plain = cleanPart(String(name).split(/[\\/]/).pop()) || 'anh.jpg';
   const choice = tool || { filename: plain, conflictAction: 'uniquify' };
@@ -75,8 +100,15 @@ async function saveImage(url, name) {
   const waiting = new Promise((resolve) => { named = resolve; });
   current = { choice, isTool: !!tool, named };
   try {
-    await chrome.downloads.download({ url, saveAs: false, ...choice });
+    const id = await chrome.downloads.download({ url, saveAs: false, ...choice });
     await Promise.race([waiting, new Promise((resolve) => setTimeout(resolve, 5000))]);
+    if (await lostName(id, choice.filename)) {
+      await chrome.downloads.removeFile(id);
+      await chrome.downloads.erase({ id });
+      await reclaimNaming();
+      throw new Error('extension khác làm mất tên ảnh');
+    }
+    if (tool) addLog(choice.filename);
   } finally {
     current = null;
   }
@@ -113,7 +145,7 @@ chrome.downloads.onDeterminingFilename.addListener((item, suggest) => {
     if (!current) return false;
     const { choice, isTool, named } = current;
     suggest(choice);
-    if (isTool) remember(item.id, choice.filename);
+    if (isTool) saved.set(item.id, choice.filename);
     named();
     return false;
   }

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Flow - Tải ảnh đúng tên gốc",
-  "version": "1.6.1",
-  "description": "Ảnh tải từ Flow được xóa logo Gemini và lưu dạng JPG. Ảnh của công cụ Thay back only được lưu đúng tên và thư mục của ảnh gốc.",
+  "version": "1.6.2",
+  "description": "Ảnh tải từ Flow được xóa logo Gemini và lưu dạng JPG. Ảnh của các công cụ thay hậu cảnh (Thay back only, Chỉ thay mỗi Background, Thay back + thay bàn tay) được lưu đúng tên và thư mục của ảnh gốc.",
   "minimum_chrome_version": "111",
   "permissions": ["downloads", "storage", "alarms", "scripting"],
   "host_permissions": ["file:///*", "https://flow.google.com/*", "https://gemini.google.com/*", "https://*.googleusercontent.com/*", "https://flow-content.google/*"],

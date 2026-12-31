@@ -1,4 +1,4 @@
-// Tên file do công cụ "Thay back only" đặt:
+// Tên file do các công cụ "Thay back only", "Chỉ thay mỗi Background", "Thay back + thay bàn tay" đặt:
 //   bg_replace_<rộng>x<cao>_<tên gốc, ký tự lạ thành _>_<đuôi gốc>_<4 ký tự id>.png
 const DEFAULTS = { enabled: true, folder: 'anh da chinh sua', overwrite: true, jpg: true, logoDown: true, logoUp: true };
 const SUFFIX = '_edited';

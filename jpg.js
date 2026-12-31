@@ -43,6 +43,8 @@ async function saveImage(blob, name) {
     if (!r?.ok) throw new Error(r?.error || 'phần nền không trả lời');
   } catch (e) {
     console.warn('Tải theo cách thường:', e);
+    // Phần nền có thể đang tự tải lại (xem reclaimNaming): chờ nó chạy lại để đặt tên cho lần tải này.
+    await new Promise((resolve) => setTimeout(resolve, 2500));
     saveBlob(blob, name);
   }
 }
